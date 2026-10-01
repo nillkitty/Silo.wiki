@@ -6,6 +6,7 @@ A silo is a set of databases compressed as a single file which stores all of the
 * [Navigation](Navigation)
 * [Connector Services](Connectors)
 * [Connected Data](Data)
+* [Databases](Databases)
 * [Metaverse / Inbound Sync](Metaverse)
 * [Outbound Sync](Export)
 * [Units of Measure and Tag Units](Units)

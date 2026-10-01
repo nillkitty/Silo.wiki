@@ -1,4 +1,15 @@
 ## Modes
+
+| Feature | R/O | U | A | D | Dbg| In Add'm To 
+|---------|-----|---|---|---|----|-------------|
+| Search  | Y   | Y | Y | Y | ---| DataSource & Search Type perms
+| Query   | Y   | Y | Y | Y | -- | DataSource & Query/Dash Perms
+| Config  | N   | N | Y | N | ---  
+| Sync    | N   | N | Y | Y |
+| Schema  | N   | Y | Y | Y |
+| Updates | N
+| 
+
 ### Read-Only Mode
 When a Silo is read-only,
 * Silo cannot be Saved
@@ -17,22 +28,123 @@ Reasons a Silo is read-only:
 
 ### Edit Mode
 Edit mode allows non-owner users to contribute, update, and "use" the Silo without being able to modify its structure or logic.  Edit mode is the default when the current user has Edit access to the Silo but not Author access.
+
 ### Author Mode
-Author mode is the default for Silos you create or now own.  It allows you to add, edit, remove, and do most things,  with these exceptions:
+Author mode is the default for Silos you create or are owner of.  It allows you to add, edit, remove, and do most things,  with these exceptions:
 * Developer and Debug related options are not displayed
 * Actions which are not undoable are not permitted
 * Actions which modify the schema, delete data, or write changes to external systems require a per-instance confirmation, sometimes more.
 * You can switch down to Edit or Read-Only mode to test the Silo in the context of someone you're considering sharing it to.  See [Sharing](Sharing)
+
+* Panes
+    * Data
+    * Sockets
+    * Status
+    * Job Controller
+    * Errors & Warnings
+    * Sharing
+    * Policy
+    * Metaverse Designer
+* Context Menu Items
+    * Security...   
+    * Share...
+    * Properties
 
 ### Developer Mode
 Developer mode is not the default because it displays too many things and is either only useful to people highly famliar with everything in Author mode, or to be used sparingly for troubleshooting.
 
 Developer mode extends Author Mode by adding:
 * Panes
-    
-* Menus
+    * Terminal
+    * Log
+    * Event Dispatch
+    * Logic
+        * DLL
+            * Loaded Non-MS Assemblies
+        * PS
+            * Modules
+                * Imported
+                    * Cmdlets
+                    * Types
+                * Available
+                * Silo Cmdlets
+                * External Cmdlets
+            * Files
+        * SQL
+            * Procedures
+            * Functions
+            * Triggers
+
+    * Resources
+        * App Container
+        * Silo Container
+        * Connection Container
+    * Platform
+        * Environment
+        * EventLog
+        * FileIO
+        * ODBC
+        * Kernel
+        * Objects
+        * PerfCounters
+        * PowerShell
+        * Registry   
+        * RSOP
+        * Shell
+        * WID
+        * WMI
+        * 
+    * Structure
+        * Composite SIlo File [bundle.silo]
+            * Z.db [4096 bytes]
+                * Unencrypted Header
+            * Encrypted Silo [_bundle.silo]
+                * Z.db [948.38 MB]
+                * X.db
+                * U.db
 * Context Menu Items
+    * Developer
+        * Get URI
+        * Dump
+        * Inspect
 * Status Bar Sections
-
-
+    * Debug
+    * Assemblies
 ### Debug Mode
+Debug mode adds even more verbose options, menu items, and panes, but it also reveals adorners on most items that provide verbose low level details,
+
+* **Adorners**
+* **Panes**
+    * **Watch**
+    * **Containers**
+* **Menus**
+    * View
+        * Show system tables
+        * Show internal events
+        * Show debug info in History
+        * Show current values
+        * Show UI types
+        * Throw Exceptions to Toasts
+    * **Debug**
+        * **Invoke Debugger** - Opens the registered debugger
+        * **Break Debugger** - Breaks into an attached debugger
+        * **Resolve Service...** - Resolves a service for a specified interface or class name.
+        * **Parse URI...** - Parses an input URI and describes its hypothetical execution without running it
+        * **Run Action...** - Runs a named action by specifying a name or selecting one from a list
+        * **Tracing** - Enable tracing on
+            * App Tracing
+            * Databasd
+            * Serializer
+            * WPF
+            * Serilog
+            * Entity Framework
+            * Events
+            * Window Messages
+            * Disk
+            * PowerShell
+            * FileSystem
+            * Registry      
+        
+* Context Menu Items
+    * **Watch** - Adds the target item to the Watch pane 
+    * **Assign Name** - Assigns a variable name to the target item and focuses the Terminal pane
