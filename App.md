@@ -1,74 +1,94 @@
 ## Application UI
+> **Status: Partly implemented.** The menu bar, the Explorer, the Properties and Toolbox panes, document tabs and the status bar exist as described under "Today". Everything marked *(planned)* is a design that isn't built yet.
+
 The following describes each component of the user interface and its extensibility.
+
 ### Menu Bar
-The menu bar for the application window contains Menus which correspond to each scope or target.
-* The **File** and **Help** menus are handled by the **App**
-* The **Edit** menu is delegated to the current Editor (if any)
-* The **View** menu is delegated to the current pane/view
-* The **Silo** menu corresponds to the active Silo that's open
-* The **Connection** menu changes to reflect the connection of the selected node in the navigation tree.  
-* The **Node** menu changes to reflect the selected node in the navigation tree.
-* The **Tools** menu has static options handled by **App** and extension items contributed by any loaded extension(s).
-* Extensions may add additional menus bound to the app, connection, node, editor, or view.
+**Today** the menu bar has these menus:
+* **File**: new, open and open-from-URL, save and save as, close, exit. Handled by the **App**.
+* **Silo**: commands for the active Silo: new connection, new credential, convert to archive format, *Add Data → Tabular* (rich text, plain text, typed columns, from clipboard), *Export/Backup* (logs, state, all) and *Import → Data*. Greyed out when no Silo is open.
+* **Edit**: undo, redo, cut, copy, paste, paste as new table, delete, select all; routed to whatever has focus.
+* **View**: theme (light, dark, system), user level (User, Author, Developer, Debug, see [Modes](Modes)), the Explorer, Properties, Toolbox and Selected Item panes, the toolbar (show, customize, reset), and reset window layout. Tables popped out into their own windows are listed at the end.
+* **Node**: the commands of the node selected in the Explorer, filled in each time it opens. The same commands are on the Explorer's right-click menu and on the toolbar.
+* **Analysis**: one entry per [Lab](Labs).
+* **Tools**: one entry per registered `ITool` (Unicode Explorer, the draw.io canvas, the connection diagram, the icon viewer…), plus *Break Debugger*.
+* **Help**: *About Silo*.
+
+*(planned)* A **Connection** menu reflecting the connection of the selected node, and menus contributed by extensions.
 
 ### Navigation Pane
+**Today** the left side of the window has:
+* the **app navigation** fly-out (see [App Views](AppView)), and
+* the **Explorer** pane: the tree of the open Silos, their connections and what they hold. See [Navigation](Navigation) and [Node](Node).
 
-#### Nav View Selection
-There are several views available for the navigation tree which can be selected with the nav selection.
+The selected node influences:
+* the **Node** menu and the toolbar's node commands
+* the **Properties** pane (the node's details)
+* the document tab that previews the node's view (double-click pins it)
 
-#### Nav Pane
-The navigation pane is the primary tree view which contains root connection nodes and their expanded descendants.  See [Node](Node) for more details on tree nodes.
+*(planned)* The URI and connection of the selected node in the status bar; Actions, Details and Summary panes.
 
-The selected node influences a number of other UI elements:
-* The URI and connection name of the selected node are in the status bar.
-* The Node menu changes to reflect options from the type of node currently selected.
-* The Actions, Details, and Summary panes reflect respective information related to the selected node
-
-### Data View
-The data view is the default document pane which opens to drill into a connected data node. 
+### Data View *(planned)*
+The data view is the planned default document for drilling into a connected data node.
 #### Address Bar
 Shows the URI, type, cache status, and freshness of the current scope, with options to refresh, bookmark, and navigate back/forward/in/out
 #### Source Nav
 An inner navigation tree based on the connected data source such as tables, views, etc.  the selected source item dictates the context of the data in the *Data Viewport*
 #### Header Bar
-Shows data general to the connected data source; remains static as the selected osurce nav item changes (versus the data viewport)
+Shows data general to the connected data source; remains static as the selected source nav item changes (versus the data viewport)
 #### Data Viewport
 Shows data relevant to the item selected in the *Source Nav*, such as table rows, or lists of items in a catalog, etc.
 #### Footer
 Contains aggregate information for the entire selected table, view, or other scope.
-### Metaverse View
+
+### Metaverse View *(planned)*
 The metaverse view shows the overall connected metaverse with the following panes:
 #### Meta Schema
-Allows design or veiw of the metaverse types, fields, and other metainstances.
+Allows design or view of the metaverse types, fields, and other metainstances.
 #### Meta Objects
 Allows browsing and manipulation of active metaverse objects.
-### Data CLI
-A terminal-like REPL where text-based commands can be used and piped together for rapid interaction with the silo.
-### Inspector View
-A pluggable inspector window which is unique to the type of the selected navigation tree node.
+
+### Data CLI *(planned)*
+A terminal-like REPL where text-based commands can be used and piped together for rapid interaction with the silo. (Each [Lab](Labs) already has a small terminal of its own, and `silo <command>` runs in command mode, but there is no Data CLI.)
+
+### Inspector View *(planned)*
+A pluggable inspector window which is unique to the type of the selected navigation tree node. (`IInspector` is declared; nothing implements it.)
+
 ### Tool Windows
-These are tool windows which can be positioned, closed, or re-opened via the *Tools* menu.
+**Today** these panes can be docked, floated, closed and reopened from the **View** menu: **Explorer**, **Properties**, **Toolbox** and **Selected Item**. Tools (the **Tools** menu) open as panes or windows of their own.
+
+*(planned)*
 #### Terminal
-An integrated terminal used to run scripts and out-of-proc actions.
+An integrated terminal used to run scripts and out-of-proc actions. (`ITerminalProvider` is declared; nothing implements it.)
 #### Actions Bar
 A pane showing all of the actions which are valid on the selected node.
 #### Visualizer
-Uses visualization plugins to show a custom visualization of the selected node or one of its visualizable ancestors.
+Uses visualization plugins to show a custom visualization of the selected node or one of its visualizable ancestors. (`IVisualizer` is declared; nothing implements it.)
 #### Details
-Uses pluggable detailers to outline detailed information about the selected node.
+Uses pluggable detailers to outline detailed information about the selected node. (`IDetailer` is declared; nothing implements it.)
 #### Summary
-Uses pluggable summarizers to summarize the selected node and its descendants.
+Uses pluggable summarizers to summarize the selected node and its descendants. (`ISummarizer` is declared; nothing implements it.)
+
 ### Status Bar
-The status bar shows:
-| Name | User Level | Description | 
+**Today** the status bar shows, left to right:
+
+| Section | Description |
+|--|--|
+| Status | The last result, or the operation in progress ("Opening …", "Opened … in 331 ms") |
+| Event | The last app event |
+| Tasks | Background tasks running |
+| Silo | The active Silo's name (with `*` when it has unsaved changes), or "No active Silo" |
+| Silos | How many Silos are open |
+| Memory | Process memory, managed memory and GC counts; right-click to collect garbage |
+
+*(planned)* These sections, by user level:
+| Name | User Level | Description |
 |--|--|--|
-| Silo | All | The current Silo name
 | Connector |  Author | The selected node's connector type/name
 | Connection | Author | The selected node's connection state
 | URI | Advanced | The URI of the selected node
 | Type | Advanced | The type of the selected node
-| Status | Advanced | Status of current/last operation
-| Elapsed | Author | ELapsed time during an operation
+| Elapsed | Author | Elapsed time during an operation
 | Alerts | All | Summary of alerts
 
-Additional status bar items can be added via extensions.
+*(planned)* Status bar items added by extensions.

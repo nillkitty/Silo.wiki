@@ -1,4 +1,20 @@
 ## URIs
+> **Status: Partly implemented.** What works today is listed first. The scheme kinds, the namespace reference and the custom alias namespaces below are the design and are *(planned)* except where noted.
+
+### Today
+| Scheme | Used for |
+|--|--|
+| `file:` | File system locations ([File connector](Connectors)) |
+| `reg:`, `hklm:`, `hkcu:`, `hkcr:`, `hku:`, `hkcc:`, `hkpd:` | Registry locations ([Registry connector](Connectors)) |
+| `wmi:` | WMI namespaces, classes and instances: `wmi:///[namespace/]Class[/@]`, `wmi://server/…` |
+| `ldap:`, `ldaps:`, `adsi:` | Directory locations ([LDAP connector](Connectors)) |
+| `http:`, `https:` | Web locations ([Web connector](Connectors)); also how a Silo is opened from a URL |
+| `silo:` | Internal identifiers only, never registered with Windows: e.g. `silo:///active/#security/secrets/<id>` for things in the active Silo, `silo:lab/<id>`, `silo:table/<id>`, `silo:dialog/<name>` |
+| `{bind:…}`, `{perf:…}`, `{push:…}`, `{silo:…}` | Live-value tokens in diagram cells (not URIs as such; see Diagrams) |
+
+The **URI** connector shows the URI namespaces Silo knows as a tree in the Explorer.
+
+### Design *(planned)*
 Silo uses URIs for a number of identifiers which are detailed below:
 
 | Scheme Kind | Schemes | Example | Description |
@@ -16,7 +32,7 @@ Silo uses URIs for a number of identifiers which are detailed below:
 ```
 
 // Icon lookup
-icon:<name>                 See [Icons](Icons)
+icon:<name>                 See Icons
 
 // Item 
 item:/<type>/<...>          References a specific item.  Most types use the default PathProvider which 
@@ -88,7 +104,12 @@ mru://path/             shell-reg://TypedPaths
 mru://doc/              shell-reg://RecentDocs
 mru://run/              shell-reg://RunMRU
 mru://rdp/              hkcu:/Software/Microsoft/Terminal Server Client/Servers
+mru://dialog/visit      shell-reg://ComDlg32/LastVisitedPidlMRU
+mru://dialog/opensave   shell-reg://ComDlg32/OpenSavePidlMRU
+mru://dialog/opensave   shell-reg://ComDlg32/CIDSizeMRU
+
 timezone://             win-cv://Time Zones
+paths-reg://            win-cv://App Paths
 
 // App activation only
 silo:                       Activates the Silo app

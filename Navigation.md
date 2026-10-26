@@ -1,5 +1,22 @@
 
 ### Navigation Pane
+> **Status: Partly implemented.** "Today" describes the Explorer as it is. The toolbar, view selector, global search and navigation views further down are the design and are *(planned)*.
+
+#### Today
+The **Explorer** pane (dockable; *View → Explorer*) shows the active Silo as a tree:
+* the Silo's own items (saved objects, secrets, preferences: the **LocalSilo** node)
+* **Local**: the built-in local world, with its **Tables**
+* **Diagrams**: draw.io diagrams kept in the Silo
+* **Data bindings**: live values the Silo samples
+* **Types**: the Silo's **Enums** and **Syntaxes**
+* the Silo's **connections**, each with its own subtree, and pending connections that couldn't be restored
+* anything else the Silo's node providers add
+
+Each node shows an icon with a small badge for the database it lives in. Selecting a node shows its details in the **Properties** pane and previews its view in a document tab; double-click pins the tab. Right-click (and the **Node** menu, and the toolbar) offers the node's commands. **Refresh** (F5) re-reads a node that loads its children on demand, or rebuilds the tree. What is expanded and selected is remembered in the Silo when *Remember Explorer Tree* is on.
+
+The app navigation fly-out on the far left switches between [App Views](AppView).
+
+#### Design *(planned)*
 The navigation pane consists of:
 * A **Navigation Toolbar** that can be extended by the active silo.
 * **Navigation View** selection dropdown and controls
@@ -35,7 +52,7 @@ This section consists of:
     * ✓ Search Descriptions/Tooltips
     * ✓ Search Connected Data
     *    Search Metadata
-### Navigation Tree
+### Navigation Tree *(planned)*
 #### Default Nav View
 The default navigation tree consists of (in order):
 * *Any pinned items*
@@ -60,4 +77,4 @@ or inspection of nodes.
 ### See Also
 * [Tree Nodes](Node)
 * [Connection](Connection)
-* [Connector](Connectior)
+* [Connector](Connector)

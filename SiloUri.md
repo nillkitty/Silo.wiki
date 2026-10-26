@@ -1,4 +1,11 @@
 ## Application URIs (`silo:`)
+> **Status: Planned.** The `silo:` protocol isn't registered with Windows and none of these addresses are handled yet. Today the app is started with a file or URL instead:
+>
+> * `Silo.exe [/P] [path-or-url]` opens a `.silo` file or a Silo at a URL (`https://`, or a git repository: `git://`, `ssh://` or an `https://….git` URL). `/P` (also `-p`, `--solo`) opens it in its own process (a Solo Silo).
+> * `silo help` and `silo version` run in command mode, with no window.
+>
+> Inside the app, `silo:` is used for internal identifiers; see [URIs](Uris).
+
 
 | Prefix | Description |
 |--|--|

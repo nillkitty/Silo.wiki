@@ -1,14 +1,29 @@
 ## Databases
-A `.silo` file is a zip archive of several SQLite databases, each with a specific role. Every Silo has a Global database; the rest are created as needed. (This is the on-disk schema layer underneath [Connected Data](Data) — see that page for the live query/shape model built on top of it.)
+> **Status: Current.** Checked against `DbModel/Sqlite` on 2026-10-25.
 
-| File | Database | Purpose |
+A Silo stores its data in several SQLite databases, each with its own role. (This is the on-disk layer underneath [Connected Data](Data).)
+
+### Storage formats
+A `.silo` file comes in one of two formats; both hold the same tables:
+
+| Format | What the file is | How the databases are kept |
 |--|--|--|
-| `z.db` | [Global Database](GlobalDb) | Holds Header, User, File, Connection, Location, Pref, Secret, Node, Assembly, Window, Audit, and Authorization data — the only required file in a Silo. |
-| `z.db` (stub) | [Stub Database](StubDb) | For an encrypted Silo, a reduced, unencrypted `z.db` (Header + key material) sits in the outer archive while the rest of the databases are wrapped in an inner encrypted archive. |
-| `x.db` | [Temp Database](TempDb) | Scratch/session state — variables, pasted data, MRU lists, and other things that don't need to survive a "real" save. |
-| `u.db` | [Universal Database](UniversalDb) | Ambient reference data that's the same for everyone: zip codes, area codes, states, and units of measure/conversions. |
-| `*.w.db` | [World Database(s)](WorldDb) | One per connected data source (World) — the schema, fields, and cached rows in that source's own native shape, plus the rules for how it maps into the Metaverse. |
-| `y.db` | [Metaverse Database](MetaverseDb) | Normalized/aggregated objects (`MvType`/`MvAttribute`/`MvObj`) derived by joining and projecting from one or more World sources. |
+| **Simple** (default for new Silos) | One SQLite file | Every database is a set of tables in that one file, under a prefix: `[main].[Header]`, `[main].[x_Scalar]`, `[main].[w_acme_World]` |
+| **Archive** | A zip of several SQLite files | One file per database, extracted to a working folder and attached under an alias: `[x].[Scalar]`, `[w_acme].[World]` |
+
+New Silos are Simple unless *New Silos use the archive format* is checked: at Author level, Ctrl+right-click anywhere in the window. The setting is saved in `%AppData%\Silo\filesettings.json`. **Silo → Convert to Archive Format** converts an open Silo. When a Simple Silo is opened, Silo works on a copy, so the original file is never locked.
+
+| Archive file | Alias | Database | Purpose |
+|--|--|--|--|
+| `z.db` | `main` | [Global Database](GlobalDb) | Header, users, connections, locations, preferences, secrets, nodes, windows, audit, authorizations, assemblies, diagrams, data bindings, the save log and stored values. The only required database. |
+| `x.db` | `x` | [Temp Database](TempDb) | Scratch/session state: variables, pasted data, MRU lists and other things that don't need to survive a "real" save. |
+| `u.db` | `u` | [Universal Database](UniversalDb) | Reference data that's the same for everyone; today, units of measure and their conversions. |
+| `y.db` | `y` | [Metaverse Database](MetaverseDb) | The metaverse schema and objects, plus the Silo's enums and syntaxes. |
+| `w-<key>.db` | `w_<key>` | [World Database(s)](WorldDb) | One per World (connected data source): its schema, mappings into the Metaverse, and hand-authored tables for the built-in local world. Attached when needed. |
+
+Each save adds a row to the Global database's `SaveLog`. Saved files that contain program files (`.dll`, `.exe`) are opened, but that code is never run; Silo warns about it.
+
+*(planned)* **Encrypted Silos.** An encrypted Silo would keep a reduced, unencrypted [Stub Database](StubDb) in the outer file and the rest in an inner encrypted archive. This isn't implemented: an encrypted Silo can't be created or opened. (Secrets inside a Silo are encrypted; see [Global Database](GlobalDb).)
 
 ### See Also
 * [Silo](Silo)

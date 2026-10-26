@@ -1,5 +1,7 @@
 ## Temp Database (`x.db`)
-The Temp database is scratch/session state — things that make working in a Silo convenient across a session but don't belong in the "real" saved data. It's pruned more aggressively than the other databases.
+> **Status: Current** for the tables. Most are not used by the app yet; `Pasted` and `Stored` are.
+
+The Temp database is scratch/session state — things that make working in a Silo convenient across a session but don't belong in the "real" saved data. It's meant to be pruned more aggressively than the other databases *(pruning is planned)*.
 
 ### Tables
 | Table | Description |
@@ -17,6 +19,7 @@ The Temp database is scratch/session state — things that make working in a Sil
 | `ColorMru` | Most recently used colors (`Red`/`Green`/`Blue`/`Alpha`). |
 | `TextMru` | Most recently used text snippets, grouped by `Kind`. |
 | `PeopleMru` | Most recently referenced people (`PersonEid`). |
+| `Stored` | Like the Global `Stored` table, but only remembered for the session: where the person was, as opposed to what the Silo keeps. |
 
 Every table here descends from `TimedUserEntity`, so each row also carries the owning `User` and `Created`/`Modified` timestamps.
 

@@ -1,4 +1,5 @@
 # Types
+> **Status: Partly implemented.** The type provider table below shows what exists today. Type naming, open (generic) types, the core aliases, structural typing and conversions are the design and are *(planned)* unless marked otherwise.
 Silo supports three kinds of types, interchangably:
 1. Nominal (named) typing
 1. Structural (duck) typing
@@ -15,7 +16,7 @@ Silo's default data type for dynamic storage is the unbounded, immutable `string
 ## Nominal Typing
 **Nominal Typing** involves tracking an absolute *Type* for each article of data.  A **Type** defines a number of characteristics:
 
-* The [Shape](DataShape) of the data
+* The [Shape](Data) of the data
 * Inheritance / Base Type
 * Display Details
 * Storage Details
@@ -28,17 +29,21 @@ Silo's default data type for dynamic storage is the unbounded, immutable `string
 ### Type Providers
 *Types* are provided by **Type Providers**
 
-| Type Provider | Prefix | Description | 
-|--|--|--|
-| **WorldTypeProvider** | &lt;*WorldPrefix*> | provides types of data in connected [Worlds](Worlds) (e.g. SQL types, LDAP classes, XML schemas)
-| **MetaverseTypeProvider** | `mv:` or `meta:` | provides your golden set of working types (see [Metaverse](Metaverse))
-| **PersonalTypeProvider** | `my:` | lets you create ad-hoc types for things
-| **UnitTypeProvider** | `mv-unit:` | lets you use [Units](Units) on compatible values
-| **SyntaxTypeProvider** | `mv-syntax:` | lets you use [Syntaxes](Syntaxes) as types
-| **EnumTypeProvider** | `mv-enum:` | lets you use the [Enums](Enums) defined in the Metaverse
-| **RuntimeTypeProvider** | `clr:` | provides the underlying .NET types as a fallback
-| Or add your own! | | Just implement *ITypeProvider*
-### Open Types
+| Type Provider | Prefix | Description | Today |
+|--|--|--|--|
+| **RuntimeTypeProvider** | `clr:` | provides the underlying .NET types as a fallback | Works |
+| **DynamicTypeProvider** | `dyn:` | types for dynamic (untyped) data | Works |
+| **SyntaxTypeProvider** | `syntax:` | lets you use the Silo's Syntaxes (**Schema → Data Handling → Syntaxes**) as types | Works (looks up the active Silo's syntaxes by name or alias) |
+| **EnumTypeProvider** | `enum:` | lets you use the Enums defined in the Silo | Works |
+| **WorldTypeProvider** | &lt;*WorldPrefix*> | provides types of data in connected Worlds (e.g. SQL types, LDAP classes, XML schemas) | Stub: knows no types yet |
+| **MetaverseTypeProvider** | `mv:` or `meta:` *(planned)* | provides your golden set of working types (see [Metaverse](Metaverse)) | Stub: knows no types yet |
+| **PersonaTypeProvider** | `my:` *(planned)* | lets you create ad-hoc types for things | Stub: knows no types yet |
+| **UnitTypeProvider** | `mv-unit:` *(planned)* | lets you use Units on compatible values | Stub: knows no types yet |
+| Or add your own! | | Just implement *ITypeProvider* | |
+
+The prefixes `syntax:` and `enum:` replace the `mv-syntax:` and `mv-enum:` of earlier drafts.
+
+### Open Types *(planned)*
 Open types, or unbound Generic types, are types that require or more arguments to use;  you
 supply the arguments (other non-open Types) and a specialized type is constructed for that use.
 
@@ -52,7 +57,7 @@ Here are the most commonly used:
 | Span | TElement | A view into values already in memory. | `Span<byte>`<br />`byte Span`
 | Grouping | TKey, TItem | A set of items grouped by a property value | `Grouping<string, Person>`
 
-### Type Naming
+### Type Naming *(planned)*
 
 ```
 [<prefix> ':']                                      # optional provider prefix
@@ -88,7 +93,9 @@ Guid[], Array<Guid>, Guid array
 ```
 
 
-### Core Types and Aliases
+### Core Types and Aliases *(planned)*
+Not implemented as type names yet. (Several of the short names, such as `guid` and `jobj`, exist as the keys of Silo's built-in *syntax parsers*.)
+
 
 | Silo Type Name | Other Aliases | Definition | 
 |--|--|--|
@@ -117,7 +124,7 @@ Guid[], Array<Guid>, Guid array
 | `xatt` | xattribute | clr:System.Xml.Linq.XAttribute |
 | `xdoc` | xdocument | clr:System.Xml.Linq.XDocument |
 
-## Structural/Duck Typing
+## Structural/Duck Typing *(planned)*
 
 Structural typing works through a number of parameters that are determined
 by the configuration of the Source from which data is obtained.
@@ -130,7 +137,7 @@ by the configuration of the Source from which data is obtained.
 | Instance Display Provider | Determines how values of the data are displayed | StructuralDataDisplay
 | Storage Provider | Determines how to serialize/encode the values (to a string) | StructuralStorage
 
-## Type Conversion
+## Type Conversion *(planned)*
 Type conversion can occur a number of ways:
 1. Implicit or Explicit conversion exists at the CLR level (on either type)
 1. Registered ValueConverter types for a piece of data's nominal type (in either direction)

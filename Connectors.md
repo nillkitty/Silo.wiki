@@ -1,20 +1,40 @@
 # Connectors
-Connectors are top-level providers which provide access via [Connections](Connections) to a number of services used by Silo's features.
+> **Status: Partly implemented.** The built-in connectors listed under "Today" exist. The data-source mapping and the connector services table are the design and are mostly *(planned)*.
 
-## Built-in Connectors
+Connectors are top-level providers which give access, via [Connections](Connection), to the services Silo's features use. See [Connector](Connector) for the interface.
 
-### Data Sources by Connector
+## Built-in Connectors (today)
+| Connector | Reaches | Addresses | Notes |
+|--|--|--|--|
+| File | Local and UNC files and folders | `file:///C:/…`, `file://server/share/…` | Folders, files, drives; previews files and opens them in the default app |
+| Registry | The Windows registry | `reg:`, `hklm:`, `hkcu:`, `hkcr:`, `hku:`, `hkcc:`, `hkpd:` | Keys and values |
+| WMI | WMI on this computer or another | `wmi:///[namespace/]Class[/@]`, `wmi://server/…` | Namespaces, classes, instances, queries |
+| LDAP | Active Directory and other LDAP servers, through ADSI | `ldap://`, `ldaps://`, `adsi://` | No host means the current domain |
+| Web | HTTP(S) | `http://`, `https://` | Decides what to do from the response's `Content-Type` |
+| Runtime | The running app: AppDomain → assemblies → types | | Connectionless |
+| DI | The services registered in the component container | | Connectionless |
+| URI | The URI namespaces Silo knows, as a tree | | Connectionless |
+| LocalSilo | What the Silo itself holds: saved objects, secrets, preferences… | | Shown under each open Silo |
+| Local | "This computer": the connection for things that have none of their own | | Made at startup |
+
+**Not working yet:**
+* **SQL Server**: `Connectors/Sql` has a `SqlConnection` and its tree nodes, but no SQL connector creates one, so it can't be added from the New Connection dialog.
+* **Git, Host, NetInfo**: empty placeholder classes.
+* **Process**: no Process connector exists.
+* **SSH**: the `Connectors/Ssh` folder is empty.
+
+## Data Sources by Connector *(planned)*
 * File Connector
     * Directory (DirectoryScope) ▶ Tree
     * Content (None) ▶ Raw
     * Decoded (FileScope) ▶ Unstructured
     * Deserialized (FileScope) ▶ Structured
-* Process Connector
+* Process Connector *(no such connector yet)*
     * Process   ▶ Object
     * Processes ▶ List
 * Web Connector
     * Method (WebScope) ▶ Structured
-* SQL Connector
+* SQL Connector *(not wired up yet)*
     * Query (SqlQueryScope) ▶ ResultSet
     * Databases ▶ CatalogSet
     * Tables ▶ Table
@@ -25,23 +45,28 @@ Connectors are top-level providers which provide access via [Connections](Connec
     * RootDSE ▶ CatalogSet
     * DefaultNamingContext ▶ Tree
     * Branch (LdapContext) ▶ Tree
+* Runtime Connector
+    * () → AppDomain
+    * AppDomain → Assembly list
+    * Assembly → Type list
 
-| LDAP | RootDSE | None | CatalogSet
-| LDAP | DefaultPartition | None | Tree
-| LDAP | Branch | LdapContext | Tree
-| Runtime | Assemblies | AppScope | List
-| Runtime | Types | AssemblyScope | List
-| Runtime | Properties | TypeScope | List
+## Node Types by Connector
+
+* File Connector
+    * File System Root  `file:///`
+    * Remote Server     `file://(hostport)/(share)`
+    * Path              `file:///(path)`
+    * Remote Path       `file://(hostport)/(share)/(path)`
 
 ## Connector Services
-|  Name | Service Type | Description |
-|--|--|--|
-| Data Source | `IDataSource` | Defines a source of data
-| Discovery | `IDiscovery<Type>` | Defines a discovery mechanism for finding instances of s type
-| Preference | `IPreference` | Defines user-settable preferences
-| Syntax | `ISyntax` | Defines additional string syntaxes
-| Schema | `ISchema` | Provides access to a data source's native schema
-| Metadata | `IMetadata`, `IMetaProvider` | Provides metadata for use by other logic
-| Action | `IDataAction` | Actions tied to data 
-| Event | `IEventSource` | Provides subscribable events
-| Other Provider | `IProvider<Type>` | Provides some other type of commodity item.
+| Name | Service Type | Description | Status |
+|--|--|--|--|
+| Data Source | `IDataSource` | Defines a source of data | Exists (implemented by documents) |
+| Discovery | `IDiscovery<Type>` | Defines a discovery mechanism for finding instances of a type | Exists |
+| Preference | `IPreference` | Defines user-settable preferences | Exists |
+| Syntax | `ISyntax` | Defines additional string syntaxes | Exists |
+| Other Provider | `IProvider<Type>` | Provides some other type of commodity item | Exists |
+| Schema | `ISchema` | Provides access to a data source's native schema | *(planned)* |
+| Metadata | `IMetadata`, `IMetaProvider` | Provides metadata for use by other logic | *(planned)* |
+| Action | `IDataAction` | Actions tied to data | *(planned)*; node commands today come from `ICommandProvider` and `IActionProvider<T>` |
+| Event | `IEventSource` | Provides subscribable events | *(planned)* |

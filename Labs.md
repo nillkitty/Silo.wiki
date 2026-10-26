@@ -9,60 +9,70 @@
 </style>
 
 # Labs
+> **Status: Partly implemented.** Eight Labs exist and open from the **Analysis** menu. The table lists each Lab's subject type and its panes as they are today; Image Lab and some of the shared features are *(planned)*.
 Labs are mini applications that let you experiment on a specific type of item (while saving your settings, configured presents and components, notes, and output in your Silo).
 
+## Built-in Labs
+
 <table style="border-collapse:collapse">
 <thead>
-<tr><th>Lab</th><th >Principal Type</th><th >Description</th><th >Aspects</th></tr>
+<tr><th>Lab</th><th >Subject Type</th><th >Description</th><th >Panes (Aspects)</th></tr>
 </thead>
 <tbody>
-<tr><td >Web Lab</td><td >URLs as Uri</td><td >Open web pages/webapps in a WebView for detailed inspection and experimentation.</td><td >DOM<br>Network<br>Console<br>Parameters</td></tr>
-<tr><td >Regex Lab</td><td >RegexDoc</td><td >Build and test Regex expressions against a suite of samples, tests, and benchmarks</td><td >Library<br>Code<br>Explain<br>Outline<br>Parameters<br>Problems</td></tr>
-<tr><td >Syntax Lab</td><td >SyntaxRecord</td><td >Build and test Syntax definitions used by the Silo to classify string data and prefabricate UI elements</td><td >Syntaxes<br>Parameters</td></tr>
-<tr><td >Parser Lab</td><td >IDataSpec</td><td >Tokenizer/Parser design lab heaven</td><td >Tokens<br>Syntax<br>Combinators<br>Quantitators<br>Rules</td></tr>
-<tr><td >Schema Lab</td><td >SchemaDraft</td><td >Paradigm-agnostic schema designer with multiple targets</td><td >Classes<br>Enums<br>Units<br>Relations<br>Structures<br>Syntaxes</td></tr>
-<tr><td >QR Lab</td><td >QrRecord</td><td >All purpose QR code design and generation facility</td><td >Codes<br>Anatomy<br>Text<br>Scan</td></tr>
-<tr><td >Stream Lab</td><td >StreamSetup</td><td >Work through Stream-based data (e.g. one char, byte, or value at a time) in a linear fashion with tape-deck like transport controls (as though you&#39;re dubbing a tape)</td><td >Reels<br>Stream Operations<br>Adapters</td></tr>
-<tr><td >Image Lab</td><td >Image</td><td >In-app image editor/converter with extensible plugin model for tools, filters, and generators</td><td >Images<br>Palettes<br>Clipboard<br>Undo<br>Tools<br>Filters<br>Layers</td></tr>
-<tr><td >Menu Lab</td><td >MenuRecord</td><td >Visual designer for menus (contextual, menubar, or dropdown)</td><td >Commands<br>Application Menus<br>Actions<br>Menu Groups</td></tr>
+<tr><td >Web Lab</td><td >URLs as <code>Uri</code></td><td >Open web pages/webapps in a WebView for detailed inspection and experimentation.</td><td >DOM<br>Style<br>Network<br>Console</td></tr>
+<tr><td >Regex Lab</td><td >RegexDoc</td><td >Build and test Regex expressions against a suite of samples, tests, and benchmarks</td><td >Matches<br>Replace &amp; Split<br>Explain<br>Reference<br>Code</td></tr>
+<tr><td >Syntax Lab</td><td >SyntaxRecord</td><td >Build and test Syntax definitions used by the Silo to classify string data and prefabricate UI elements</td><td >Details</td></tr>
+<tr><td >Parser Lab</td><td >IDataSpec</td><td >Tokenizer/Parser design lab</td><td >Tokens<br>Syntax<br>Combinators<br>Samples<br>Tests<br>Terminal</td></tr>
+<tr><td >Schema Lab</td><td >SchemaDraft</td><td >Paradigm-agnostic schema designer with multiple targets</td><td >Outline<br>JSON<br>Promote</td></tr>
+<tr><td >QR Code Lab</td><td >QrDoc</td><td >All purpose QR code design and generation facility</td><td >Options<br>Anatomy<br>Text<br>Read</td></tr>
+<tr><td >Stream Lab</td><td >StreamSetup</td><td >Work through Stream-based data (e.g. one char, byte, or value at a time) in a linear fashion with tape-deck like transport controls (as though you&#39;re dubbing a tape)</td><td >Properties<br>Adapters<br>Text<br>Cuts<br>Log</td></tr>
+<tr><td >Menu Lab</td><td >MenuDoc</td><td >Visual designer for menus (contextual, menubar, or dropdown)</td><td >JSON<br>XAML</td></tr>
+<tr><td >Image Lab <i>(planned)</i></td><td >Image</td><td >In-app image editor/converter with extensible plugin model for tools, filters, and generators</td><td >Images<br>Palettes<br>Clipboard<br>Undo<br>Tools<br>Filters<br>Layers</td></tr>
 </tbody>
 </table>
 
-# Lab I/O
-<table style="border-collapse:collapse">
-<thead>
-<tr><th >Lab</th><th >Can Load from Silo</th><th >Can Store in Silo</th><th >Can Open <br>from outside Silo</th><th >Can Save <br>outside Silo</th></tr>
-</thead>
-<tbody>
-<tr><td >Web Lab</td><td >Uri</td><td >File, Dynamic from JSON, XML, YAML, Image, Archive</td><td >Uri from File<br>Uri from FileInfo<br>Uri from WebDestination</td><td >Content to File<br>Content to Archive<br>Source to File<br>SourceList to File<br>HAR to File<br>NetExportTrace to File</td></tr>
-<tr><td >Regex Lab</td><td >Regex<br>RegexRecord</td><td >RegexRecord</td><td ></td><td >Regex to File</td></tr>
-<tr><td >Syntax Lab</td><td >ISyntax</td><td >SyntaxRecord</td><td ></td><td >Syntax to File</td></tr>
-<tr><td >Parser Lab</td><td >IDataSpec</td><td ></td><td ></td><td >DataSpec as JSON<br>DataSpec as XAML</td></tr>
-<tr><td >Schema Lab</td><td >ISchema</td><td >DraftSchema</td><td ></td><td >Schema as JSON<br>Schema as XSD<br>Schema as LDIF<br>Schema as ProtoBuf/gRPC</td></tr>
-<tr><td >QR Lab</td><td >QrRecord<br>Uri</td><td >QrRecord</td><td ></td><td >QrRecord as JSON<br>QrRecord as Image<br>QrRecord as Svg</td></tr>
-<tr><td >Stream Lab</td><td >FileStream from File<br>SslStream from IDestination<br>TcpStream from IDestination<br>MemoryStream from NamedMemory</td><td >StreamSetup</td><td >FileStream from File<br>SslStream from Uri<br>NetworkClient as Uri</td><td >StreamSetup as JSON<br>Reel as Binary</td></tr>
-<tr><td >Image Lab</td><td >Image from Image<br>Image from WebDestination<br>Image from File<br>Image from ImageSource</td><td >Image</td><td >Image from Image<br>Image from IconFile<br>Image from Atlas<br>Image from Svg</td><td >Image as Image</td></tr>
-<tr><td >Menu Lab</td><td >MenuRecord</td><td >MenuRecord</td><td >MenuRecord from JSON<br>MenuRecord from Xaml</td><td >MenuRecord as JSON<br>MenuRecord as XAML</td></tr>
-</tbody>
-</table>
+Every Lab also has the shared panes below (Library, Recent, Presets, Problems, Parameters) and a terminal in its status bar.
+
+## Lab Characteristics
+
+### Terminology
+| Term      | Meaning                                                                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lab       | The plugin, in general, responsible for a specific type of Lab                                                                                            |
+| Instance  | An instance of a Lab -- each instance can only work on one Subject/document at a time                                                                     |
+| Subject   | The "current document" of the Lab -- the value or object being experimented with or designed                                                              |
+| Part      | An sub-entity of the Subject (usually a nested child or some component) which is interactive in the Lab (at the very least is tracked under Undo history) |
+| Aspect    | A slice of the Subject's functionality or properties that relate to a specific Aspect (e.g. the DOM in Web Lab).                                          |
+| Tool *(planned)* | A mode that the lab can enter. Only one tool can be active at a time. A tool can be global or specific to a given Aspect.                                 |
+| Parameter | A property that the user can change (or at least see) the value of                                                                                        |
+| Preset    | A stored combination of parameter values that can be applied to items of the relevant type                                                                |
+| Prefab *(planned)* | A fully-predefined instance of a Subject (whole or a Part) that can be added as-is                                                                        |
+| Template  | A mostly-predefined instance of a Subject/Part with placeholders for values provided at design time by the user                                           |
 
 
-# Lab Characteristics
-<table style="border-collapse:collapse">
-<thead>
-<tr><th >Lab</th><th >Library</th><th >Terminal</th><th >Favorites</th><th >Problems</th><th >Tests</th><th >Samples</th><th >Presets</th><th >MRU</th><th >History</th><th >Lineage</th></tr>
-</thead>
-<tbody>
-<tr><td ></td><td >Loadable items from the active Silo</td><td >Terminal tucked away in the status bar</td><td >Allow users to track fav items</td><td >List of errors with the state of the current Subject</td><td >Runnable regression tests</td><td >Pre-canned values to run tests on</td><td >Preset configurations for an item</td><td >Most recently used tracking on</td><td >Detail change history tracking</td><td >Hierarchical tree stemming from the subject</td></tr>
-<tr><td >All Labs</td><td >☑️ (of Subject type)</td><td >☑️</td><td ></td><td >✔️ unhandled exceptions only</td><td ></td><td ></td><td ></td><td >☑️ Subject<br>☑️ Open/Save Path</td><td >☑️ Undo</td><td ></td></tr>
-<tr><td >Web Lab</td><td >☑️Destinations</td><td ></td><td >☑️</td><td >☑️</td><td >☑️</td><td >☑️Uri</td><td >☑️ Device characteristics</td><td >☑️ Console</td><td >☑️ Network<br>☑️ Navigation</td><td >☑️ URI Path &amp; DNS</td></tr>
-<tr><td >Regex Lab</td><td ></td><td ></td><td >☑️</td><td >☑️</td><td >☑️</td><td >☑️Text</td><td >☑️ Flags/Evaluation variants</td><td >☑️ Preset</td><td ></td><td >☑️ Dependency Tree</td></tr>
-<tr><td >Syntax Lab</td><td >☑️Regex</td><td ></td><td >☑️</td><td >☑️</td><td >☑️</td><td >☑️Text</td><td ></td><td >☑️ Preset</td><td >☑️ Subject State</td><td >☑️ Dependency Tree</td></tr>
-<tr><td >Parser Lab</td><td ></td><td ></td><td ></td><td >☑️</td><td >☑️</td><td >☑️Text<br>☑️Bytes</td><td >☑️</td><td >☑️ Preset</td><td ></td><td >☑️ Dependency Tree</td></tr>
-<tr><td >Schema Lab</td><td ></td><td ></td><td ></td><td >✔️ validation</td><td ></td><td ></td><td ></td><td >☑️ Preset</td><td >☑️ Subject State</td><td >☑️Type inheritence<br>☑️Interface implementation<br>☑️Unit relation</td></tr>
-<tr><td >QR Lab</td><td >☑️ Destinations<br>☑️ Contacts</td><td ></td><td >☑️</td><td >✔️ validation</td><td ></td><td ></td><td >☑️ Size and Style</td><td >☑️ Preset</td><td ></td><td ></td></tr>
-<tr><td >Stream Lab</td><td >☑️ Destinations<br>☑️ Parsers</td><td ></td><td >☑️</td><td ></td><td ></td><td ></td><td >☑️ Adapters</td><td >☑️ Setup<br>☑️ Op</td><td >☑️ Op (EDL)</td><td ></td></tr>
-<tr><td >Image Lab</td><td >☑️ImageFilter<br>☑️ImageTool<br>☑️Palette<br>☑️Color</td><td ></td><td >☑️</td><td ></td><td >☑️</td><td >☑️ Palettes</td><td >☑️ Filter Presets<br>☑️ Tool Presets</td><td >☑️ Color <br>☑️ Tool<br>☑️ Filter</td><td >☑️ Op</td><td ></td></tr>
-<tr><td >Menu Lab</td><td >☑️ Command</td><td ></td><td ></td><td >✔️ validation</td><td >☑️</td><td ></td><td >☑️ Standard Menus<br>☑️ Standard Commands</td><td >☑️ Preset</td><td ></td><td ></td></tr>
-</tbody>
-</table>
+
+### Common to All Labs
+
+| Pane or UI | Description | 
+|--|--|
+| **Library** | A pane containing all of the items in your Silo that this lab can open, plus templates
+| **Recent** | A pane containing your most recently opened subjects
+| **Presets** | Saved parameter combinations, applied with one click
+| **Problems** | A pane that shows validation errors, unhandled exceptions, or anything else broken (Labs that report problems)
+| **Parameters** | The subject's parameters, editable
+| **Terminal** | A mini-CLI baked into the status bar, used for power users, diagnostics, automation, and tool development
+| **Aspect Panes** | Panes (sub-windows) that are tied to the current Subject or some focused/selected part of its anatomy
+| **Favorites** *(planned)* | A pane tracking items you've favorited in the Silo that can be opened in this lab
+| **Lab Tools** *(planned)* | Modes that a lab can be in (like a paint program).  If a lab doesn't use any, it is perpetually in **Select** mode
+| **Tool Panes** *(planned)* | Panes (sub-windows) that are tied to the current Tool
+| **Importers/Exporters** *(planned)* | Plugins that allow exporting or importing directly to/from file
+
+### Common to Some Labs
+
+| Pane or UI | Description | 
+|--|--|
+| **Anatomy** | The primary view of a Subject and its Parts -- in Labs that make use of such a deconstruction
+| **Hierarchy** | A tree-like view for showing an items hierarchy
+| **History** | A timeline like view for labs that track detailed history or changes
+| **Tests** | Regression or validation tests that can be defined and run (and re-run) on a subject throughout design
+| **Samples** | Canned data used as an input into Tests -- e.g. samples of text to test Regex's on

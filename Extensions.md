@@ -1,6 +1,7 @@
 # Extensions
+> **Status: Partly implemented.** Silo does **not** load extension assemblies yet: there is no `/Extensions` folder and no `Extension.xaml`, and program files found inside a Silo file are not run (Silo warns about them). Everything below the specification describes how built-in code plugs in today, through the component container: register a class with `[Singleton(typeof(IService))]` or `[Transient(typeof(IService))]` (Telefrag.DI), and interfaces marked `[RequireRegistration]` are checked by the `Silo.Analyzers` analyzer. Each service below says whether it exists and whether anything implements it.
 
-## Extension Specification
+## Extension Specification *(planned)*
 
 A **Silo Extension** meets the following criteria:
 
@@ -27,36 +28,43 @@ Extensions are broken into five categories:
 
 ### Exclusive Services 
 
-| Service Type | Description |
-|--|--|
-| ISiloLoader | Service used to open Silo documents.
-| INewSiloBuilder | Service that creates new Silo documents (possibly from a template/recipe)
-| INavManager | Manages the navigation tree, node lifecycle, events, expand/collapse, etc.
-| ITerminalProvider | Manages the terminal pane
-| IDocumentNameProvider | Generates default document names
-| IPrompter | Handles modal dialog messages
-| IReflectionProvider | Handles discovery of loaded assemblies, types, and indexing of types, type names, and their characteristics
+| Service Type | Description | Today |
+|--|--|--|
+| ISiloLoader | Service used to open Silo documents. | Implemented (`SqliteSiloLoader`)
+| INewSiloBuilder | Service that creates new Silo documents (possibly from a template/recipe) | Implemented (`SqliteSiloBuilder`)
+| INavManager | Manages the navigation tree, node lifecycle, events, expand/collapse, etc. | Implemented
+| ITerminalProvider | Manages the terminal pane | Declared, not implemented
+| IDocumentNameProvider | Generates default document names | Declared, not implemented
+| IPrompter | Handles modal dialog messages | Declared, not implemented
+| IReflectionProvider | Handles discovery of loaded assemblies, types, and indexing of types, type names, and their characteristics | Implemented (`AppDomainReflectionProvider`)
 
 ### Plugins / Multi-provider
 
-| Service Type | Description |
-|--|--|
-| IConnector | A connector to a data source type,  owns and manages Connections of that connector type.
-| IDetailer | A plugin that details data objects
-| IDataProvider | See [Data](Data)
-| IFileFormat | Supoprt for opening/importing a type of file/format of file
-| ISiloEncryption | Extends support for Silo-level encryption
-| IPreference | A user preference added to the settings window
-| IScriptProvider | Provides scripting support for new script languages/types
-| IToggle | A preference that is boolean in nature (and gets a checkmark in menus)
-| ITool | A tool available in the Tools menu.
-| IVisualizer | A data vizualization plugin
+| Service Type | Description | Today |
+|--|--|--|
+| IConnector | A connector to a data source type, owns and manages Connections of that connector type. | Implemented; see [Connectors](Connectors)
+| IDetailer | A plugin that details data objects | Declared, not implemented
+| IDataProvider | See [Data](Data) | Implemented
+| IFileFormat | Support for opening/importing a type of file/format of file | Implemented (JSON, XML, YAML, Markdown, Zip, images, character collections)
+| ISiloEncryption | Encrypts what the Silo keeps secret | Implemented for stored secrets (`SiloEncryption`); whole-Silo encryption is *(planned)*
+| IPreference | A user preference added to the settings window | Implemented
+| IScriptProvider | Provides scripting support for new script languages/types | Declared, not implemented
+| IToggle | A preference that is boolean in nature (and gets a checkmark in menus) | Declared; toggles today use the `[Toggle]` attribute
+| ITool | A tool available in the Tools menu. | Implemented (Unicode Explorer, draw.io canvas, connection diagram, icon viewer)
+| IVisualizer | A data visualization plugin | Declared, not implemented
+| ILab | A Lab in the Analysis menu; see [Labs](Labs) | Implemented
+| IActionProvider&lt;T&gt; | Commands offered for nodes of a given type (Node menu, right-click, toolbar) | Implemented
+| ICommandProvider | Commands an object offers for itself | Implemented
+| IDiagramDataProvider | A scheme of live values for diagram bindings (`{scheme:path}`) | Implemented (`bind`, `perf`, `push`, `silo`)
+| IAboutBox | Adds to the About box | Declared, not implemented
 
 
 ### Type-Based Strategies
 
 | Service Type | Description |
-|--|--|| IDiscovery<TComponent> | 
+|--|--|
+| IDiscovery<TComponent> | Finds instances of a kind of component (e.g. destinations for the New Connection dialog) |
+| IUriProvider&lt;T&gt; | Turns URIs into a type's locations (e.g. registry paths) |
 
 ### Factory Product 
 

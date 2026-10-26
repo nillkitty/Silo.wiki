@@ -1,4 +1,5 @@
 # SQL
+> **Status: Planned.** Silo has no SQL engine over its own data yet; these are design examples of the SQL it is meant to accept.
 
 ### Framing
 #### Multiple queries per batch

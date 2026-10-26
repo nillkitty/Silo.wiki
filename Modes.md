@@ -1,4 +1,18 @@
 ## Modes
+> **Status: Partly implemented.** Two separate things exist today, described first. The mode table and the per-mode pane and menu lists further down are the design and are *(planned)*.
+
+### Today
+**User level** (*View → User Level*: **User**, **Author**, **Developer**, **Debug**) is a session-wide setting for how much of the app's own construction you can reach. Each level includes the ones below it:
+* **User**: plain use. No design menus.
+* **Author**: Ctrl+right-click opens the pink design menu for whatever is under the mouse (icon size, palette and pane options, draw.io pane restrictions, file settings…), and Ctrl+Shift shows what an item's right-click menu is built from. See [Debug Tools](DebugTools).
+* **Developer**: also shows developer-level design items (how a piece of UI is built).
+* **Debug**: also shows debug adorners and raw internal state.
+
+**Silo access** is per Silo and per person. Each open Silo has a user context saying whether you can read, write, author or develop it, whether you own it, and whether it must open solo (`ISiloUserContext`). Authorizations are stored in the Silo (`Authorization` rows with a `SiloUserLevel`: Read, Write, Author, Develop; see [Global Database](GlobalDb)). Commands such as *New Connection* and *New Credential* are only enabled when you can author the active Silo.
+
+These two are deliberately separate: the user level is a UI mode, Silo access is authorization. There is no separate *Edit* or *Read-Only* user level.
+
+### Design *(planned)*
 
 | Feature | R/O | U | A | D | Dbg| In Add'm To 
 |---------|-----|---|---|---|----|-------------|
@@ -34,7 +48,7 @@ Author mode is the default for Silos you create or are owner of.  It allows you 
 * Developer and Debug related options are not displayed
 * Actions which are not undoable are not permitted
 * Actions which modify the schema, delete data, or write changes to external systems require a per-instance confirmation, sometimes more.
-* You can switch down to Edit or Read-Only mode to test the Silo in the context of someone you're considering sharing it to.  See [Sharing](Sharing)
+* You can switch down to Edit or Read-Only mode to test the Silo in the context of someone you're considering sharing it to.  See Sharing
 
 * Panes
     * Data

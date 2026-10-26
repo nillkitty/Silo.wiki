@@ -1,4 +1,5 @@
 # Metaverse
+> **Status: Planned.** The Metaverse tables exist (see [Metaverse Database](MetaverseDb)), but nothing syncs World data into them yet: no joins, projections, provisioning, pending changes or history. This page is the design.
 
 The **Metaverse** (no, not the Mark Zuckerberg one) is a metadirectory term for the set of objects which represent the aggregate logical view across all data mapped for such use, including data computed from multiple sources, data generated based on imported data, and virtual data.
 
@@ -10,14 +11,14 @@ Working with metaverse objects has a few tradeoffs
 1. Data is always available, albeit out-of-date;  data in the Metaverse is always stored in your Silo with the latest known values.
 1. You should run at minimum a *Delta Import* and *Delta Sync* to ensure the Metaverse is up-to-date before using its data
 
-If you work with individual Metaverse objects routinely, you can enable **Auto-Sync** in the [World Mapping](Worlds) for a given type to enable Silo to import and sync individual objects you're working with on-the-fly.
+If you work with individual Metaverse objects routinely, you can enable **Auto-Sync** in the [World Mapping](WorldDb) for a given type to enable Silo to import and sync individual objects you're working with on-the-fly.
 
 ## Composition
 The **metaverse schema** is made up of:
 * **Metaverse Types** (or *Meta types*, or *MV Types* for short) define the types of objects in the Metaverse
 * **Metaverse Attributes** (*MV Attributes*) define the properties of each type
-* **Enums** define tables of defined values for attributes with an enumerable set of valid values.  See [Enums](Enums)
-* **Units** define tags which annotate values of an attribute for units-of-measure or classification.  See [Units](Units)
+* **Enums** define tables of defined values for attributes with an enumerable set of valid values.  See Enums
+* **Units** define tags which annotate values of an attribute for units-of-measure or classification.  See Units
 
 The **metaverse content** is made up of:
 * **Metaverse Objects** which each have a *metaverse type* dictating their structure and attributes, as well as their unique primary key.  MV objects in turn have:

@@ -1,4 +1,5 @@
 ## Operators
+> **Status: Planned.** The operator set for the planned query languages ([SQL](SQL), [XQL](XQL)); not implemented. (The expression language used in templates today, in `Silo.Expressions`, supports only `+`, `??`, member access, indexing, function calls and literals.)
 
 | Operation | Arity | Left Operand | Right Operand | Category | Signature |
 | :--- | :--- | :--- | :--- | :--- | :--- |

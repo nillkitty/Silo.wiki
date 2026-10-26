@@ -1,4 +1,6 @@
 ## Stub Database
+> **Status: Planned.** Encrypted Silos aren't supported yet, and the stub database has no code (`DbModel/Global/StubDb.cs` is empty). Secrets inside a Silo are encrypted today; see [Global Database](GlobalDb).
+
 When a Silo is encrypted, its sensitive databases are wrapped in an inner encrypted archive. A reduced, (semi-)unencrypted `z.db` — the **stub** database — sits in the outer archive instead, holding just enough to identify the Silo and unlock it.
 
 ### Tables
